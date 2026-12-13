@@ -278,8 +278,10 @@ body.clean .q{display:none}
 .ban.coded .bt{z-index:2}
 .plq .psm{font:600 14px/1.25 var(--font-body);color:#7A1F28}
 /* product photos */
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.th img{width:100%;height:100%;object-fit:cover;display:block}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.pc .pic{background:#fff}
+.pic .tagp{z-index:2}
+.th img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
 /* speed: no live blur (Safari redraws it every frame) */
 *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style></head><body data-btn="glass">
@@ -304,7 +306,7 @@ body.clean .q{display:none}
 <div class="fcol"><a href="index.html">Back to home</a><a href="https://www.facebook.com/profile.php?id=100080906809709">Our Facebook page</a><a href="privacy.html">Privacy</a></div>
 </div>
 <p class="legal">You must be 18 or older to buy alcohol in Alberta. Enjoy responsibly, and never drink and drive.</p>
-<p class="credit">Photos: Pexels stock (Pexels License). Product photos are stand-ins for this preview: where we had no photo of the exact drink, the picture shows a similar one.</p>
+<p class="credit">Banner photos: Pexels (Pexels License). Product photos: brand and retailer pack shots of each listed product, used for this preview only.</p>
 </div></footer>
 </div>
 <button class="btn btn-main cartbtn" id="cartbtn" type="button" aria-haspopup="dialog"><span class="cn"><span class="badge" id="cnt">0</span><span>View order</span></span><span class="tot" id="tot">$0.00</span></button>
@@ -369,7 +371,7 @@ function bot(cx,base,o,id){var w=o.w,nw=o.nw,yT=base-o.h,yN=yT+o.nh,sh=o.sh,sq=o
 var SPIRIT={Vodka:{w:44,h:126,nw:14,nh:32,sh:22,sq:.3},Whisky:{w:58,h:112,nw:20,nh:20,sh:12,sq:1},Rum:{w:62,h:108,nw:18,nh:24,sh:30,sq:0},Gin:{w:46,h:124,nw:16,nh:30,sh:26,sq:.6},Tequila:{w:64,h:98,nw:20,nh:20,sh:26,sq:.2},Liqueurs:{w:60,h:104,nw:20,nh:20,sh:22,sq:.5}};
 var WINEF={bordeaux:{w:38,h:134,nw:14,nh:36,sh:24,sq:.9},burgundy:{w:42,h:134,nw:14,nh:34,sh:36,sq:0},hock:{w:34,h:140,nw:13,nh:40,sh:28,sq:.3},sparkling:{w:48,h:130,nw:18,nh:30,sh:34,sq:0,foil:1}};
 function szScale(z){return /375/.test(z)?.76:/1\.75/.test(z)?1.14:/1\.14/.test(z)?1.08:/1\.5 L/.test(z)?1.08:1}
-function pimg(p,alt){return '<img src="img/p/'+p.id+'.jpg" width="720" height="648" loading="lazy" decoding="async" alt="'+esc(alt)+'">'}
+function pimg(p,alt){return '<img src="img/pk2/'+p.id+'.jpg" width="720" height="648" loading="lazy" decoding="async" alt="'+esc(alt)+'">'}
 function art(p,pre,z){z=z||(p.sizes&&p.sizes[0].size)||'';var c=p.color,id=(pre||'g')+p.id,sc=szScale(z),n=(z.match(/^(\d+) x/)||[])[1];n=n?+n:0;
  var s='<svg viewBox="0 0 160 150" aria-hidden="true" focusable="false"><defs>'+lg(id,c)+lg(id+'k',KR)+'</defs><ellipse cx="80" cy="140" rx="58" ry="6" fill="#4A1E24" opacity=".18"/>',o,gl;
  if(p.shape==='can-pack'||p.shape==='can'){
